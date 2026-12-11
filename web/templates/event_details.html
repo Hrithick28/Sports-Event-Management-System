@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ event.name }} Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="header">{{ event.name }} Event Details</div>
+
+<div class="container narrow">
+    <div class="card highlight">
+        Welcome to {{ event.name }} Tournament
+    </div>
+
+    <div class="card">
+        <p><span class="label">Date:</span> <span class="value">{{ event.date }}</span></p>
+        <p><span class="label">Time:</span> <span class="value">{{ event.time }}</span></p>
+        <p><span class="label">Venue:</span> <span class="value">{{ event.venue }}</span></p>
+    </div>
+
+    <div class="card">
+        <p class="label">Instructions:</p>
+        <p class="value">{{ event.instructions }}</p>
+    </div>
+
+    <div class="card rules">
+        <p class="label">Rules:</p>
+        <ul>
+            {% for rule in event.rules %}
+            <li>{{ rule }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <a class="btn" href="/">Back to Home</a>
+</div>
+
+</body>
+</html>

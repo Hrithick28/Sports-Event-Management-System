@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sports Event &amp; Student Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="header">Sports Event &amp; Student Management System</div>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Sports Events</h2>
+        <div class="events">
+            {% for e in events %}
+            <div class="event-card">
+                {{ e.name }}
+                <br>
+                <a href="/event/{{ e.id }}">View Details</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Student Profile</h2>
+        <form action="/add" method="post">
+            <div class="form-row">
+                <input name="id" placeholder="ID">
+                <input name="name" placeholder="Name">
+            </div>
+            <div class="form-row">
+                <input name="age" placeholder="Age">
+                <input name="height" placeholder="Height">
+            </div>
+            <div class="form-row">
+                <input name="gender" placeholder="Gender">
+                <input name="weight" placeholder="Weight">
+            </div>
+            <div class="form-row">
+                <input name="dept" placeholder="Department">
+                <input name="year" placeholder="Year">
+            </div>
+            <div class="form-row">
+                <input name="sport" placeholder="Sport">
+                <input name="stamina" placeholder="Stamina">
+            </div>
+            <div class="form-row">
+                <input name="wins" placeholder="Wins">
+                <input name="injury" placeholder="Injury">
+            </div>
+            <button class="btn" type="submit">Add Student</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Student Profile Details</h2>
+        {% for s in students %}
+        <div class="student-card">
+            <b>ID:</b> {{ s[0] }} |
+            <b>Name:</b> {{ s[1] }} |
+            <b>Age:</b> {{ s[2] }} |
+            <b>Gender:</b> {{ s[3] }} |
+            <b>Height:</b> {{ s[4] }} |
+            <b>Weight:</b> {{ s[5] }} |
+            <b>Dept:</b> {{ s[6] }} |
+            <b>Year:</b> {{ s[7] }} |
+            <b>Sport:</b> {{ s[8] }} |
+            <b>Stamina:</b> {{ s[9] }} |
+            <b>Wins:</b> {{ s[10] }} |
+            <b>Injury:</b> {{ s[11] }}
+        </div>
+        {% endfor %}
+        <a class="btn" href="/clear">Clear All Students</a>
+        <a class="btn" href="/download">Download Students PDF</a>
+    </div>
+
+    <div class="card">
+        <h2>Student Participation Registration</h2>
+        <form action="/add_participation" method="post">
+            <input name="pid" placeholder="Student ID">
+            <input name="pname" placeholder="Student Name">
+            <input name="pemail" placeholder="Email ID">
+            <input name="psport" placeholder="Sport">
+            <input name="pwins" placeholder="Wins">
+            <button class="btn" type="submit">Register Participation</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Registered Participation</h2>
+        {% for p in participation %}
+        <div class="student-card">
+            <b>ID:</b> {{ p[0] }} |
+            <b>Name:</b> {{ p[1] }} |
+            <b>Email:</b> {{ p[2] }} |
+            <b>Sport:</b> {{ p[3] }} |
+            <b>Wins:</b> {{ p[4] }}
+        </div>
+        {% endfor %}
+        <a class="btn" href="/clear_part">Clear All Registration</a>
+        <a class="btn" href="/download_part">Download Registration PDF</a>
+    </div>
+
+    <div class="card">
+        <h2>Team Selection</h2>
+        <form action="/add_team" method="post">
+            <div class="form-row">
+                <input name="tid" placeholder="Student ID">
+                <input name="tname" placeholder="Name">
+            </div>
+            <div class="form-row">
+                <input name="tsport" placeholder="Sport">
+                <input name="twins" type="number" placeholder="Wins (Priority)" required>
+            </div>
+            <button class="btn" type="submit">Add to Team Queue</button>
+        </form>
+
+        <h3>Team Ranking (Highest Wins First)</h3>
+        <a class="btn" href="/download_team">Download Team PDF</a>
+
+        <h3>Auto Team Selection</h3>
+        <a class="btn" href="/generate_team/Cricket">Cricket Team (11)</a>
+        <a class="btn" href="/generate_team/Football">Football Team (11)</a>
+        <a class="btn" href="/generate_team/Volleyball">Volleyball Team (6)</a>
+        <a class="btn" href="/generate_team/Badminton">Badminton Team (2)</a>
+        <a class="btn" href="/generate_team/Kabaddi">Kabaddi Team (8)</a>
+
+        <div style="margin-top: 16px;">
+            {% for p in ranked_candidates %}
+            <div class="student-card">
+                <b>ID:</b> {{ p.student_id }} |
+                <b>Name:</b> {{ p.name }} |
+                <b>Sport:</b> {{ p.sport }} |
+                <b>Wins:</b> {{ p.wins }}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Delete Participants</h2>
+        <form method="POST" action="/delete_student">
+            <div class="form-row">
+                <input type="text" name="delete_id" placeholder="Enter Student ID">
+                <input type="text" name="delete_name" placeholder="Enter Student Name">
+            </div>
+            <button class="btn" type="submit">Delete Student</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
